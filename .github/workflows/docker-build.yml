@@ -1,0 +1,28 @@
+name: Docker Build and Test
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Build Backend
+      run: |
+        cd backend
+        docker build -t lawfirm-backend .
+    
+    - name: Build Frontend
+      run: |
+        cd frontend
+        docker build -t lawfirm-frontend .
+    
+    - name: Test Docker Compose
+      run: |
+        docker-compose config
